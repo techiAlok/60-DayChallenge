@@ -1,0 +1,46 @@
+//Given an array of integers arr[]. You have to find the Inversion Count of the array. 
+//Note : Inversion count is the number of pairs of elements (i, j) such that i < j and arr[i] > arr[j]
+
+class Solution {
+    static long inversionCount(int arr[]) {
+        // Code Here
+        long ans = mergeS(arr,0,arr.length-1);
+        return ans;
+    }
+    static long mergeS(int[] arr, int left, int right){
+        if(left>=right){
+            return 0;
+        }
+            int mid = left + (right-left)/2;
+            long lc = mergeS(arr,left,mid);
+            long rc = mergeS(arr,mid+1,right);
+            long invC = merge(arr, left, mid, right);
+            
+            return (lc+rc+invC);
+    }
+    static long merge(int[] arr, int left, int mid, int right){
+        int[] t = new int[right-left+1];
+        int i = left;
+        int j = mid+1;
+        int k = 0;
+        long invC = 0;
+        while(i<=mid && j<=right){
+            if(arr[i]<=arr[j]){
+                t[k++] = arr[i++];
+            }else {
+                t[k++]=arr[j++];
+                invC += (mid-i+1);
+            }
+        }
+        while(i<=mid){
+            t[k++] = arr[i++];
+        }
+        while(j<=right){
+            t[k++] = arr[j++];
+        }
+        for(int l = 0; l< t.length; l++){
+            arr[left+l] = t[l];
+        }
+        return invC;
+    }
+}
